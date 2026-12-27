@@ -1,17 +1,27 @@
 {
   "ai": {
-    "provider": "gemini",
-    "model": "gemini-helium",
-    "api_key_env": "GOOGLE_API_KEY",
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-helium",
+        "api_key_env": "GOOGLE_API_KEY"
+      },
+      {
+        "provider": "openai",
+        "model": "openai/gpt-oss-120b",
+        "base_url": "https://api.groq.com/openai/v1",
+        "api_key_env": "GROQ_API_KEY"
+      }
+    ],
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 2,
+    "throttle_sec": 13,
     "languages": [
       "zh",
       "en"
     ],
-    "analysis_concurrency": 2,
-    "enrichment_concurrency": 2
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "profiles",
