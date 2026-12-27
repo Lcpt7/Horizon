@@ -8,7 +8,7 @@ permalink: /zh/configuration/
 
 Horizon 的配置可以理解为三层：**密钥放在环境变量中，运行参数写在 JSON 配置中，AI 的分析与写作规则放在 Profile 中。** 这样可以更换模型或信息源，而不必改动程序代码。
 
-官方详细字段说明：[Configuration Guide（英文原文）](../configuration.md)。
+官方详细字段说明：[Configuration Guide（英文原文）]({{ '/configuration' | relative_url }})。
 
 ## 1. 配置文件分别负责什么
 
@@ -94,4 +94,4 @@ Horizon 会从列表前部开始尝试；遇到代码支持回退的限流、服
 4. 检查每个 Profile 的阈值，避免设置过高导致日报为空。
 5. 确认 Pages、邮件、Webhook 或其他投递渠道的凭证也已注入运行环境。
 
-完整参数、模型特殊选项和各发布渠道字段请查阅[英文配置参考](../configuration.md)。
+完整参数、模型特殊选项和各发布渠道字段请查阅[英文配置参考]({{ '/configuration' | relative_url }})。
