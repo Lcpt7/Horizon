@@ -2,7 +2,7 @@ theme: jekyll-theme-cayman
 title: Horizon — Personal Signal Desk
 description: An independent daily radar for technology, AI and research.
 baseurl: "/Horizon"
-url: "https://thysrael.github.io"
+url: "https://lcpt7.github.io"
 
 markdown: kramdown
 future: true
