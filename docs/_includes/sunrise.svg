@@ -1,0 +1,20 @@
+<svg class="sunrise" viewBox="0 0 640 320" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="320" fill="#f0eada"/>
+  <g stroke="#bdab8b" opacity=".42">
+    <path d="M32 0v320m576 0V0M0 32h640M0 286h640"/>
+    <circle cx="391" cy="157" r="133" stroke-dasharray="3 5"/>
+  </g>
+  <circle class="sun" cx="391" cy="143" r="94" fill="#e5522c"/>
+  <g stroke="#927c60" stroke-width=".8">
+    {% for i in (0..49) -%}
+    <path d="M-10 {{ i | times: 3.6 | plus: 75 }} Q85 {{ i | times: 5 | plus: 74 }} 186 {{ i | times: 1.8 | plus: 143 }} T375 {{ i | times: 1.57 | plus: 163 | round: 1 }} T656 {{ i | times: 2.65 | plus: 83 | round: 1 }}"/>
+    {% endfor %}
+  </g>
+  <path fill="#efe9d9" d="M-10 170C140 100 220 300 365 192S530 80 660 121V321H-10Z"/>
+  <g stroke="#254b42">
+    {% for i in (0..49) -%}
+    <path d="M-10 {{ i | times: 2.75 | plus: 170 | round: 1 }} C140 {{ i | times: 5.4 | plus: 100 }} 220 {{ i | times: -2 | plus: 300 }} 365 {{ i | times: 2.1 | plus: 192 }} S530 {{ i | times: 4.9 | plus: 80 }} 660 {{ i | times: 3.45 | plus: 121 | round: 1 }}" stroke-width="{{ i | times: 0.02 | plus: 0.8 }}"/>
+    {% endfor %}
+  </g>
+  <path stroke="#23372b" stroke-width="2" d="M25 32h14m-7 -7v14M601 32h14m-7 -7v14M136 78q9 -1 14 6q4 -9 13 -10M174 64q6 -1 10 4q3 -6 9 -7M103 95q5 0 9 4q2 -6 8 -7"/>
+</svg>

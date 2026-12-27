@@ -1,6 +1,7 @@
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231d3d42%22/><path d=%22M18 66 42 25l14 24 10-15 17 32H18Z%22 fill=%22%23e08a68%22/><path d=%22M18 75h64%22 stroke=%22%23fffefa%22 stroke-width=%225%22 stroke-linecap=%22round%22/></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231d3d42%22/><path d=%22M18 66 42 25l14 24 10-15 17 32H18Z%22 fill=%22%23e08a68%22/><path d=%22M18 75h64%22 stroke=%22%23fffefa%22 stroke-width=%225%22 stroke-linecap=%22round%22/></svg>">
-<meta name="theme-color" content="#1d3d42">
+{% assign icon_url = '/assets/sunrise.svg' | relative_url %}
+<link rel="icon" href="{{ icon_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ icon_url }}">
+<meta name="theme-color" content="#faf8f2">
 <meta name="description" content="A personal technology and research radar, maintained by Lcpt7.">
 <link rel="alternate" type="application/rss+xml" title="Horizon Daily RSS (All)" href="{{ '/feed.xml' | relative_url }}">
 {% for lang in site.data.languages %}{% if lang.feed %}<link rel="alternate" type="application/atom+xml" title="Horizon Daily RSS ({{ lang.code | upcase }})" href="{{ lang.feed | relative_url }}">
@@ -12,9 +13,4 @@
 <meta name="horizon-lang-index" content="{{ index_page.url | default: '/lang-index.json' | relative_url }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/horizon.css' | relative_url }}">
-<style>
-.rss-icon{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;font-size:.8rem;font-weight:650}
-.rss-icon svg{width:1em;height:1em;display:inline-block}
-.edition-label{color:var(--hz-muted);font-size:.55em;font-weight:450;letter-spacing:.02em}
-</style>
 <script src="{{ '/assets/js/horizon.js' | relative_url }}" defer></script>

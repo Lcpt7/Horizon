@@ -1,53 +1,83 @@
-{%- comment -%}
-  A language-specific landing section with editorial links and archived digests.
-{%- endcomment -%}
 {%- assign meta = include.meta -%}
-{%- assign fallback_name = include.code | upcase -%}
+{%- assign labels = meta.home -%}
+{%- assign issue = include.posts | first -%}
+{%- assign issue_url = issue.url | relative_url -%}
+{%- assign code = include.code | escape -%}
+{%- assign fallback_name = code | upcase -%}
 {%- assign name = meta.name | default: fallback_name -%}
-{%- assign dir = meta.dir | default: "ltr" -%}
-<div id="lang-{{ include.code }}" class="lang-section" lang="{{ include.code }}" dir="{{ dir }}"
+<div id="lang-{{ code }}" class="lang-section" lang="{{ code }}" dir="{{ meta.dir | default: 'ltr' }}"
      data-name="{{ name | escape }}" data-switcher="{{ meta.switcher | default: 'Language' | escape }}">
-  <div class="section-heading">
-    <div>
-      
-      <h2>{{ name }} <span class="edition-label">Edition</span></h2>
-    </div>
-    {% if meta.feed %}<a class="rss-icon" href="{{ meta.feed | relative_url }}" aria-label="{{ meta.home.subscribe }}">{% include rss-icon.html %} RSS</a>{% endif %}
-  </div>
+  <header class="mast">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg viewBox="0 0 40 34" aria-hidden="true"><path fill="currentColor" d="M2 19a18 18 0 0 1 36 0ZM0 22h40v3H0zm5 6h30v2H5z"/></svg>
+      Horizon
+    </a>
+    {% if issue %}<a class="full-issue" href="{{ issue_url }}">{{ labels.full | default: 'Full issue' }} ↗</a>{% endif %}
+    {% if code == 'zh' %}
+    <a href="{{ '/zh/' | relative_url }}">{{ labels.nav }}</a>
+    {% elsif labels.links %}
+    <a href="#guides-{{ code }}">{{ labels.nav | default: 'Docs' }}</a>
+    {% endif %}
+    {% if meta.feed %}<a class="rss-icon" href="{{ meta.feed | relative_url }}" aria-label="{{ labels.subscribe }}">{% include rss-icon.html %} RSS</a>{% endif %}
+  </header>
 
-  {% if meta %}
-  <section class="home-docs">
-    <div class="home-section-title">
-      <h3>{{ meta.home.docs }}</h3>
-      {% if include.code == "zh" %}<a href="{{ '/zh/docs/' | relative_url }}">文档总览 ↗</a>{% endif %}
-    </div>
-    <div class="doc-grid">
-      {% for link in meta.home.links %}
-      <a class="doc-card" href="{{ link.url | relative_url }}">
-        <span class="doc-index">FIELD 0{{ forloop.index }}</span>
-        <strong>{{ link.title }}</strong>
-        <span>{{ link.note }}</span>
-        <span class="doc-arrow" aria-hidden="true">↗</span>
-      </a>
-      {% endfor %}
-    </div>
-  </section>
-  <section class="digest-section">
-    <div class="home-section-title"><h3>{{ meta.home.digest }}</h3><span class="section-kicker">ARCHIVE / DAILY</span></div>
-    <ul class="digest-list">
-      {%- for post in include.posts limit:20 %}
-      <li><a href="{{ post.url | relative_url }}"><span>{{ post.date | date: "%Y-%m-%d" }}</span></a></li>
-      {%- else %}
-      <li><em>{{ meta.home.empty | default: "—" }}</em></li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {% else %}
-  <div class="home-section-title"><h3>{{ name }}</h3></div>
-  <ul class="digest-list">
-    {%- for post in include.posts limit:20 %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a></li>
-    {%- endfor %}
-  </ul>
-  {% endif %}
+  <main>
+    <section class="cover">
+      <div>
+        <div class="dateline">
+          <strong>{{ labels.digest | default: name }}</strong>
+          {% if issue %}<time datetime="{{ issue.date | date: '%F' }}">{{ issue.date | date: "%Y.%m.%d" }}</time>{% endif %}
+        </div>
+        <h1>{% if issue %}{{ issue.title | escape }}{% else %}{{ labels.empty | default: 'No published briefings yet' }}{% endif %}</h1>
+        <p>{{ labels.intro }}</p>
+        {% if issue %}
+        <a class="read-lead" href="{{ issue_url }}"><span>{{ labels.full | default: 'Full issue' }}</span> <b aria-hidden="true">→</b></a>
+        {% endif %}
+      </div>
+      {% include sunrise.svg %}
+    </section>
+
+    {% if issue %}
+    <section class="stories" hidden data-read="{{ labels.read | default: 'Read lead story' }}"
+             data-original="{{ labels.original | default: 'Original' }}" data-story="{{ labels.story | default: 'In full issue' }}">
+      <div class="story-tools">
+        <h2>{{ labels.contents | default: 'In this issue' }}</h2>
+        <span class="total" aria-live="polite"></span>
+        <div class="filters" role="group" aria-label="{{ labels.filter | default: 'Sources' }}">
+          <button type="button" data-source="" aria-pressed="true">{{ labels.all | default: 'All' }}</button>
+        </div>
+      </div>
+      <div class="story-list"></div>
+      <template>{{ issue.content }}</template>
+    </section>
+    <section class="archive">
+      <h2>{{ labels.archive | default: 'Archive' }}</h2>
+      <ul class="digest-list">
+        {% for post in include.posts limit:20 %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if labels.links %}
+    <section class="home-docs" id="guides-{{ code }}">
+      <h2>{{ labels.docs }}</h2>
+      <div class="doc-grid">
+        {% for link in labels.links %}
+        <a class="doc-card" href="{{ link.url | relative_url }}">
+          <strong>{{ link.title }}</strong>
+          <span>{{ link.note }}</span>
+          <span class="doc-arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+  <footer>
+    {% if code == 'zh' %}<a href="{{ '/zh/docs/' | relative_url }}">文档总览 ↗</a>{% endif %}
+    <a href="https://github.com/Lcpt7/Horizon">GitHub ↗</a>
+    <a href="#lang-{{ code }}">{{ name }} ↑</a>
+  </footer>
 </div>
