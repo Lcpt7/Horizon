@@ -1,16 +1,14 @@
 ---
 layout: default
-title: 信息源采集指南（中文）
+lang: zh
+alternate: /scrapers
+title: 信息源接入
 permalink: /zh/scrapers/
 ---
 
-{% include doc-nav.html %}
+# 信息源接入
 
-# 信息源采集指南
-
-Scraper（采集器）负责从外部站点或 API 获取候选内容，并统一转换为 Horizon 内部的内容对象。它只负责“找到内容”，后续的 Profile 路由、AI 分析、评分、去重和摘要生成由处理流水线完成。
-
-官方实现细节：[Source Scrapers（英文原文）]({{ '/scrapers' | relative_url }})。
+每个信息源都有对应的采集器（Scraper）。采集器从网站或 API 读取文章、项目或讨论，将它们整理成统一格式。随后，Horizon 为每条内容匹配处理方案（Profile），再进行分析、评分、去重和摘要生成。
 
 ## 常见信息源
 
@@ -68,5 +66,3 @@ Horizon 会区分成功、成功但为空、部分失败和整体失败。某个
 - 用 GitHub Release 追踪确实关心的项目。
 - 用 Hacker News、Reddit 等社区源发现线索，不把热度直接等同于质量。
 - 定期移除失效、重复或长期低价值的来源。
-
-采集器的完整字段、请求策略、返回对象和扩展方式请查阅[英文技术文档]({{ '/scrapers' | relative_url }})。

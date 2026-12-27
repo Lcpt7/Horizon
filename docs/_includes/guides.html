@@ -1,0 +1,27 @@
+<main class="guides">
+  <section class="guide-intro">
+    <div>
+      <h1>{{ include.labels.docs }}</h1>
+      <p>{% if page.lang == 'zh' %}从信息源到选稿标准，定制你的日刊。{% else %}Choose your sources and set the criteria for your own daily edition.{% endif %}</p>
+    </div>
+    {% include book.svg %}
+  </section>
+  <div class="guide-grid">
+    {% for link in include.labels.links %}
+    <a href="{{ link.url | relative_url }}">
+      <span class="number">0{{ forloop.index }}</span>
+      <strong>{{ link.title }}{% include arrow.svg %}</strong>
+      <span>{{ link.note }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <section class="references">
+    <h2>{% if page.lang == 'zh' %}延伸阅读 <small>英文</small>{% else %}Further reading{% endif %}</h2>
+    <ul>
+      {% for item in site.data.references %}
+      <li><a href="{{ item.url | relative_url }}">{{ item[page.lang] }}{% include arrow.svg %}</a></li>
+      {% endfor %}
+      <li><a href="https://github.com/Lcpt7/Horizon">GitHub{% include arrow.svg %}</a></li>
+    </ul>
+  </section>
+</main>

@@ -1,0 +1,28 @@
+<main class="issue">
+  <section class="cover" hidden>
+    <div>
+      <div class="dateline">
+        <strong>{{ include.labels.digest | default: 'Daily briefing' }}</strong>
+        <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      </div>
+      <h1></h1>
+      <p></p>
+      <a class="action" href="#">{{ include.labels.read | default: 'Read lead story' }}{% include arrow.svg %}</a>
+    </div>
+    {% include sunrise.svg %}
+  </section>
+  <section class="stories" hidden data-original="{{ include.labels.original | default: 'Original' }}">
+    <div class="story-tools">
+      <h2>{{ include.labels.contents | default: 'In this issue' }}</h2>
+      <span class="total" aria-live="polite"></span>
+      <div class="filters" role="group" aria-label="{{ include.labels.filter | default: 'Sources' }}">
+        <button type="button" data-source="" aria-pressed="true">{{ include.labels.all | default: 'All' }}</button>
+      </div>
+    </div>
+    <div class="story-list"></div>
+  </section>
+  <article class="prose original-issue">
+    <h1>{{ include.labels.digest | default: 'Daily briefing' }} · {{ page.date | date: '%Y.%m.%d' }}</h1>
+    {{ content }}
+  </article>
+</main>

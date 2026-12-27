@@ -1,0 +1,15 @@
+- url: /profiles
+  zh: 内容处理方案
+  en: Processing profiles
+- url: /extractors
+  zh: 全文提取
+  en: Content extractors
+- url: /upgrading
+  zh: 版本升级
+  en: Upgrading
+- url: /agent-skill
+  zh: Agent Skill
+  en: Agent Skill
+- url: /chatgpt
+  zh: ChatGPT 授权
+  en: ChatGPT sign-in

@@ -1,0 +1,12 @@
+<svg class="book" viewBox="0 0 460 190" fill="none" aria-hidden="true">
+  <circle cx="241" cy="89" r="72" fill="#e5522c"/>
+  <circle cx="241" cy="89" r="86" stroke="#bc9e76" stroke-dasharray="2 5"/>
+  <g stroke="#21463d" stroke-linejoin="round">
+    <path d="M13 155H447M53 161H407M77 167H383" opacity=".45"/>
+    <path fill="#faf8f2" d="M230 103Q171 44 58 51L24 149Q129 131 230 165Q331 131 436 149L402 51Q289 44 230 103Z"/>
+    {% for i in (0..21) -%}
+    <path d="M{{ 58 | minus: i }} {{ i | times: 4.5 | plus: 51 }} Q165 {{ i | times: 4 | plus: 44 }} 230 {{ i | times: 2.9 | plus: 103 }} Q295 {{ i | times: 4 | plus: 44 }} {{ 402 | plus: i }} {{ i | times: 4.5 | plus: 51 }}"/>
+    {% endfor %}
+    <path d="M230 103V165M23 32h14m-7 -7v14M420 19h14m-7 -7v14" stroke-width="1.5"/>
+  </g>
+</svg>

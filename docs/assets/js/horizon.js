@@ -1,147 +1,108 @@
 (function () {
   'use strict';
 
-  /** Replace ⭐️ N/10 with a colored badge in h2, h3, and li elements */
-  function processScoreBadges() {
-    var scoreRe = /⭐️\s*(\d+(?:\.\d+)?)\/10/;
-    var targets = document.querySelectorAll('.main-content h2, .main-content h3, .main-content li');
-    targets.forEach(function (el) {
-      var m = el.innerHTML.match(scoreRe);
-      if (!m) return;
-      var score = parseFloat(m[1]);
-      var tier;
-      if (score >= 9) tier = 'high';
-      else if (score >= 7) tier = 'good';
-      else if (score >= 5) tier = 'mid';
-      else tier = 'low';
-      el.innerHTML = el.innerHTML.replace(
-        scoreRe,
-        '<span class="score-badge" data-tier="' + tier + '">' + m[1] + '</span>'
-      );
+  function remember(code) {
+    try { localStorage.setItem('horizon-lang', code); } catch (e) { /* Storage is optional. */ }
+  }
+
+  function languageNav(nav, languages, current, onSelect) {
+    if (languages.length < 2) return;
+    languages.forEach(function (lang) {
+      var active = current === lang.code;
+      var link = document.createElement(active ? 'span' : lang.url ? 'a' : 'button');
+      link.textContent = lang.code === 'en' ? 'EN' : lang.name;
+      link.lang = lang.code;
+      link.title = lang.name;
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else if (lang.url) {
+        link.href = lang.url;
+        link.hreflang = lang.code;
+      } else {
+        link.type = 'button';
+        link.addEventListener('click', function () { onSelect(lang.code); });
+      }
+      nav.appendChild(link);
     });
   }
 
-  /** Add semantic classes to tag lines, source lines, and background paragraphs */
-  function markSemanticElements() {
-    var paragraphs = document.querySelectorAll('.main-content p');
-    paragraphs.forEach(function (p) {
-      var text = p.textContent.trim();
-
-      // Tag line: starts with the tags label of any output language (bold prefix rendered by Markdown)
-      if (/^(Tags|标签|Теги|الوسوم|Étiquettes)\s*:/.test(text)) {
-        p.classList.add('tag-line');
-        return;
-      }
-
-      // Source line: pattern like "source · site · date"
-      if (/^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news)\s*·/i.test(text)) {
-        p.classList.add('source-line');
-        return;
-      }
+  function home(editions) {
+    var languages = editions.map(function (edition) {
+      return { code: edition.lang, name: edition.dataset.name };
     });
-  }
-
-  /** Home sections already list the available languages. Only digests need an index. */
-  function setupLanguageSwitcher() {
-    var sections = document.querySelectorAll('.lang-section');
-    if (sections.length) {
-      var languages = Array.from(sections, function (section) {
-        return { code: section.lang, name: section.dataset.name, switcher: section.dataset.switcher };
-      });
-      var saved = null;
-      try { saved = localStorage.getItem('horizon-lang'); } catch (e) { /* noop */ }
-      buildLanguageSwitcher(languages, saved, sections);
-      return;
+    function show(code) {
+      var selected = editions.find(function (edition) { return edition.lang === code; }) || editions[0];
+      document.documentElement.lang = selected.lang;
+      document.documentElement.dir = selected.dir;
+      editions.forEach(function (edition) { edition.hidden = edition !== selected; });
+      return selected;
     }
+    var saved;
+    try { saved = localStorage.getItem('horizon-lang'); } catch (e) { /* Use the first edition. */ }
+    show(saved);
+    editions.forEach(function (edition) {
+      languageNav(edition.querySelector('.languages'), languages, edition.lang, function (code) {
+        remember(code);
+        var active = show(code).querySelector('.languages [aria-current]');
+        active.tabIndex = -1;
+        active.focus({ preventScroll: true });
+      });
+    });
+  }
 
-    var pageLang = document.querySelector('meta[name="horizon-page-lang"]');
-    var indexMeta = document.querySelector('meta[name="horizon-lang-index"]');
-    if (!indexMeta || !pageLang) return;
-
-    fetch(indexMeta.getAttribute('content'))
+  function issueLanguages(indexMeta) {
+    var day = document.querySelector('meta[name="horizon-page-lang"]').dataset.day;
+    var nav = document.querySelector('.languages');
+    remember(document.documentElement.lang);
+    fetch(indexMeta.content)
       .then(function (response) { return response.ok ? response.json() : null; })
       .then(function (index) {
         if (!index) return;
-        var day = pageLang.dataset.day;
         var versions = new Map();
         index.posts.forEach(function (row) {
           if (row[0] === day) versions.set(row[1], row[2]);
         });
         var choices = index.languages.filter(function (lang) { return versions.has(lang.code); });
         choices.forEach(function (lang) { lang.url = versions.get(lang.code); });
-        buildLanguageSwitcher(choices, pageLang.content, sections);
+        languageNav(nav, choices, document.documentElement.lang);
+        function keepAnchor() {
+          nav.querySelectorAll('a').forEach(function (link) {
+            link.hash = location.hash.startsWith('#item-') ? location.hash : '';
+          });
+        }
+        keepAnchor();
+        window.addEventListener('hashchange', keepAnchor);
+        // Read the new fragment after the story's toggle handler has run.
+        document.querySelector('.story-list').addEventListener('toggle', function () {
+          requestAnimationFrame(keepAnchor);
+        }, true);
       })
-      .catch(function () { /* leave the page as it is */ });
+      .catch(function () { /* The current issue remains readable offline. */ });
   }
 
-  function showSection(sections, code) {
-    sections.forEach(function (section) {
-      section.classList.toggle('hidden', section.id !== 'lang-' + code);
+  function buildOutline(aside) {
+    var headings = document.querySelectorAll('.manual article h2[id]');
+    if (headings.length < 2) return;
+    var list = aside.querySelector('ol');
+    headings.forEach(function (heading) {
+      var link = document.createElement('a');
+      link.textContent = heading.textContent;
+      link.href = '#' + encodeURIComponent(heading.id);
+      var item = document.createElement('li');
+      item.appendChild(link);
+      list.appendChild(item);
     });
+    aside.hidden = false;
   }
 
-  function buildLanguageSwitcher(choices, current, sections) {
-    if (choices.length < 2) return;
-    if (!choices.some(function (choice) { return choice.code === current; })) current = choices[0].code;
-    if (sections.length) showSection(sections, current);
-
-    function find(code) {
-      return choices.filter(function (choice) { return choice.code === code; })[0];
-    }
-
-    var box = document.createElement('label');
-    box.className = 'lang-toggle';
-    box.innerHTML =
-      '<svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
-        '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>' +
-        '<path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9s1.3-6.5 3.7-9z"/>' +
-      '</svg>';
-
-    var select = document.createElement('select');
-    select.className = 'lang-select';
-    choices.forEach(function (choice) {
-      var option = document.createElement('option');
-      option.value = choice.code;
-      option.textContent = choice.name; // each language in its own script
-      select.appendChild(option);
-    });
-    box.appendChild(select);
-    box.insertAdjacentHTML('beforeend',
-      '<svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M6 9l6 6 6-6"/></svg>');
-    if (!sections.length) document.body.insertBefore(box, document.body.firstChild);
-
-    function apply(code) {
-      var choice = find(code) || choices[0];
-      if (sections.length) {
-        var section = document.getElementById('lang-' + choice.code);
-        section.querySelector('.mast').appendChild(box);
-        document.documentElement.lang = choice.code;
-      }
-      select.value = choice.code;
-      select.setAttribute('lang', choice.code);
-      select.setAttribute('aria-label', choice.switcher || 'Language');
-    }
-
-    select.addEventListener('change', function () {
-      var choice = find(select.value);
-      if (!choice) return;
-      try { localStorage.setItem('horizon-lang', choice.code); } catch (e) { /* noop */ }
-      apply(choice.code);
-      if (sections.length) {
-        showSection(sections, choice.code);
-        select.focus({ preventScroll: true });
-      } else if (choice.url && choice.url !== window.location.pathname) {
-        window.location.href = choice.url;
-      }
-    });
-
-    apply(current);
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    processScoreBadges();
-    markSemanticElements();
-    setupLanguageSwitcher();
+  var editions = Array.from(document.querySelectorAll('.edition'));
+  if (editions.length) home(editions);
+  var index = document.querySelector('meta[name="horizon-lang-index"]');
+  if (index) issueLanguages(index);
+  var outline = document.querySelector('.outline');
+  if (outline) buildOutline(outline);
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('.languages a[hreflang]');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) remember(link.hreflang);
   });
 })();

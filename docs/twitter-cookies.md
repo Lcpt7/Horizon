@@ -1,3 +1,9 @@
+---
+layout: default
+title: Twitter / X Cookie 配置指南
+lang: zh
+---
+
 # Twitter / X Cookie 配置指南（Playwright 模式）
 
 Horizon 支持两种 Twitter 抓取方式：
