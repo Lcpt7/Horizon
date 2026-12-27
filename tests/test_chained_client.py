@@ -451,6 +451,27 @@ def test_daily_quota_exhaustion_disables_provider_for_rest_of_run():
     assert 0 in chained._disabled_indices
 
 
+def test_groq_daily_rpd_exhaustion_disables_model_for_rest_of_run():
+    """Groq's RPD-specific 429 response disables the exhausted model."""
+    primary = _DummyClient(exc=Exception(
+        "Rate limit reached for model openai/gpt-oss-120b "
+        "on requests per day (RPD): Limit 100, Used 100, Requested 1. "
+        "Please try again in 14m24s."
+    ))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.OPENAI), _make_config(AIProvider.OPENAI, model="openai/gpt-oss-20b")],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first item")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second item")) == "fallback ok"
+
+    assert len(primary.calls) == 1
+    assert len(backup.calls) == 2
+    assert 0 in chained._disabled_indices
+
+
 def test_temporary_provider_failure_is_not_permanently_disabled():
     """Transient errors may recover, so they are retried on the next item."""
     primary = _DummyClient(exc=Exception("503 service unavailable"))
