@@ -498,6 +498,35 @@ def test_multiple_openai_compatible_models_fall_through_after_daily_quotas():
     assert set(chained._disabled_indices) == {0, 1}
 
 
+def test_missing_api_key_skips_model_and_falls_back(monkeypatch):
+    """A missing secret for one provider must not abort the remaining chain."""
+    monkeypatch.delenv("MISSING_PROVIDER_KEY", raising=False)
+    backup = _DummyClient(result="fallback ok")
+    attempted = []
+
+    def factory(config):
+        attempted.append(config)
+        if config.api_key_env == "MISSING_PROVIDER_KEY":
+            raise ValueError(
+                "Missing API key environment variable configured by ai.api_key_env"
+            )
+        return backup
+
+    chained = ChainedAIClient(
+        [
+            _make_config(AIProvider.OPENAI, api_key_env="MISSING_PROVIDER_KEY"),
+            _make_config(AIProvider.OPENAI, api_key_env="AVAILABLE_PROVIDER_KEY"),
+        ],
+        client_factory=factory,
+    )
+    monkeypatch.setenv("AVAILABLE_PROVIDER_KEY", "test-only-not-a-real-key")
+
+    assert asyncio.run(chained.complete("sys", "item")) == "fallback ok"
+    assert len(attempted) == 1  # The missing key is detected before client creation.
+    assert len(backup.calls) == 1
+    assert 0 in chained._disabled_indices
+
+
 def test_temporary_provider_failure_is_not_permanently_disabled():
     """Transient errors may recover, so they are retried on the next item."""
     primary = _DummyClient(exc=Exception("503 service unavailable"))
