@@ -1,7 +1,6 @@
-<nav class="doc-nav" aria-label="中文文档导航">
-  <span class="doc-nav-label">HORIZON / FIELD GUIDE</span>
-  <a href="{{ '/zh/docs/' | relative_url }}">文档总览</a>
-  <a href="{{ '/zh/configuration/' | relative_url }}"{% if page.url contains '/zh/configuration' %} aria-current="page"{% endif %}>配置指南</a>
-  <a href="{{ '/zh/scrapers/' | relative_url }}"{% if page.url contains '/zh/scrapers' %} aria-current="page"{% endif %}>信息源采集</a>
-  <a href="{{ '/zh/scoring/' | relative_url }}"{% if page.url contains '/zh/scoring' %} aria-current="page"{% endif %}>内容评分</a>
-</nav>
+<aside class="outline" hidden>
+  <nav aria-labelledby="outline-label">
+    <h2 id="outline-label">{% if page.lang == "zh" %}本页目录{% else %}On this page{% endif %}</h2>
+    <ol></ol>
+  </nav>
+</aside>

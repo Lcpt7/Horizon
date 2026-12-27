@@ -1,5 +1,6 @@
 ---
 layout: default
+alternate: /zh/scrapers/
 title: Source Scrapers
 ---
 

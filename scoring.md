@@ -1,5 +1,6 @@
 ---
 layout: default
+alternate: /zh/scoring/
 title: Scoring System
 ---
 

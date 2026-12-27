@@ -1,0 +1,16 @@
+<svg class="landscape" viewBox="0 20 1200 480" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+  <circle cx="905" cy="216" r="113" fill="#e5522c"/>
+  <circle cx="905" cy="216" r="138" stroke="#bc9e76" stroke-dasharray="2 6"/>
+  <path stroke="#21463d" stroke-width="2" d="M646 142q10 -2 17 6q4 -9 15 -11M704 106q6 -2 12 4q4 -7 10 -8M594 163q6 0 11 5q3 -7 10 -8"/>
+  <g stroke="#b2966d" stroke-width=".85">
+    {% for i in (0..36) -%}
+    <path d="M420 {{ i | times: 4 | plus: 428 }} C662 {{ i | times: 8 | plus: 120 }} 763 {{ i | times: 4 | plus: 206 }} 892 {{ i | times: 5 | plus: 285 }} S1112 {{ i | times: 6 | plus: 219 }} 1210 {{ i | times: 5 | plus: 167 }}"/>
+    {% endfor %}
+  </g>
+  <path fill="#faf8f2" d="M-5 414 C391 360 445 543 833 307 S1110 218 1210 243V510H-5Z"/>
+  <g stroke="#284d44">
+    {% for i in (0..53) -%}
+    <path d="M-5 {{ i | times: 3 | plus: 414 }} C391 {{ i | times: 5 | plus: 360 }} 445 {{ 543 | minus: i }} 833 {{ i | times: 4 | plus: 307 }} S1110 {{ i | times: 6 | plus: 218 }} 1210 {{ i | times: 5 | plus: 243 }}"/>
+    {% endfor %}
+  </g>
+</svg>

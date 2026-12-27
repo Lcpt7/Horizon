@@ -5,67 +5,77 @@
   switcher: 选择语言
   feed: feed-zh.xml
   home:
-    intro: "这里记录经过筛选的技术动态：关注 AI、软件工程、开源与研究，不追求信息数量，只保留值得继续阅读的内容。"
-    docs: 阅读指南
-    digest: 每日简报
+    latest: 最新一期
+    title: 科技日刊
+    intro: 追踪前沿研究与开源动态，选读技术社区的深度讨论。
+    docs: 使用文档
+    digest: 科技日刊
     nav: 文档
-    full: 完整日报
+    full: 阅读本期
     read: 阅读头条
     contents: 本期目录
     filter: 按来源筛选
     all: 全部
-    archive: 日报存档
+    highlights: 本期精选
+    archive: 往期回顾
+    month: 选择月份
+    published: 已发布
     original: 阅读原文
-    story: 在日报中查看
-    subscribe: 订阅中文
-    empty: 暂无已发布的日报
+    subscribe: 订阅中文版日刊
+    empty: 暂未发布。
     links:
       - title: 配置指南
         url: /zh/configuration/
-        note: "模型与 API、环境变量、信息源、筛选和发布配置"
-      - title: 信息源采集
+        note: "选择模型，设置密钥与发布渠道。"
+      - title: 信息源接入
         url: /zh/scrapers/
-        note: "RSS、GitHub、Hacker News、Reddit 等来源的采集方式"
-      - title: 内容评分机制
+        note: "添加 RSS 订阅、GitHub 项目与社区话题。"
+      - title: 选稿与评分
         url: /zh/scoring/
-        note: "AI 分析、0–10 评分、主题去重与日报筛选流程"
+        note: "查看评分标准、去重规则与入选条件。"
 - code: en
   name: English
   dir: ltr
   switcher: Language
   feed: feed-en.xml
   home:
-    intro: "An independent technology journal: selected AI, software engineering, open-source and research updates, edited into a searchable daily archive."
-    docs: Field Guides
-    digest: Daily Briefings
-    nav: Guides
-    full: Full issue
+    latest: Latest issue
+    title: Technology Daily
+    intro: New research, open source releases and debates from developer communities.
+    docs: Documentation
+    digest: Technology Daily
+    nav: Docs
+    full: Read this issue
     read: Read lead story
     contents: In this issue
     filter: Filter by source
     all: All
-    archive: Daily archive
+    highlights: Highlights
+    archive: Archive
+    month: Select month
+    published: Published
     original: Original
-    story: In full issue
-    subscribe: Subscribe English
+    subscribe: Subscribe to the English edition
     empty: No published briefings yet
     links:
       - title: Configuration Guide
         url: /configuration/
-        note: "Models, API credentials, sources, filtering and publishing"
-      - title: Source Scrapers
+        note: "Choose a model, set API keys and configure publishing."
+      - title: Connecting sources
         url: /scrapers/
-        note: "How RSS, GitHub, Hacker News, Reddit and other sources are collected"
-      - title: Scoring System
+        note: "Add RSS feeds, GitHub projects and community discussions."
+      - title: Selection and scoring
         url: /scoring/
-        note: "Routing, 0–10 analysis, deduplication and digest selection"
+        note: "See how Horizon scores stories and filters out duplicates."
 - code: ar
   name: العربية
   dir: rtl
   switcher: اللغة
   feed: feed-ar.xml
   home:
-    intro: "مرحباً بك في Horizon، رادار شخصي لأخبار التقنية والذكاء الاصطناعي والأبحاث."
+    latest: أحدث عدد
+    title: النشرة التقنية اليومية
+    intro: أخبار مختارة في الذكاء الاصطناعي والمصادر المفتوحة والبرمجيات والأبحاث.
     docs: أدلة الاستخدام (بالإنجليزية)
     digest: النشرة اليومية
     nav: الأدلة
@@ -74,9 +84,11 @@
     contents: أخبار العدد
     filter: تصفية حسب المصدر
     all: الكل
+    highlights: أبرز الأخبار
     archive: الأرشيف
+    month: اختر الشهر
+    published: منشور
     original: المصدر
-    story: في النشرة
     subscribe: اشترك بالعربية
     empty: لا توجد نشرات بعد
     links:

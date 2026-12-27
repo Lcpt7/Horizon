@@ -1,0 +1,28 @@
+{% assign labels = include.meta.home %}
+{% assign guide_url = '/guides/' %}
+{% if include.code == 'zh' %}{% assign guide_url = '/zh/' %}{% endif %}
+<header class="mast">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="{% if include.code == 'zh' %}Horizon 首页{% else %}Horizon home{% endif %}">
+    <svg viewBox="0 0 40 34" aria-hidden="true"><path fill="currentColor" d="M2 19a18 18 0 0 1 36 0ZM0 22h40v3H0zm5 6h30v2H5z"/></svg>
+    Horizon
+  </a>
+  {% if page.guide_index %}
+    <span aria-current="page">{{ labels.nav }}</span>
+  {% else %}
+    <a href="{{ guide_url | relative_url }}">{{ labels.nav | default: 'Docs' }}</a>
+  {% endif %}
+  {% if include.meta.feed %}
+    <a class="rss-icon" href="{{ include.meta.feed | relative_url }}" aria-label="{{ labels.subscribe }}">{% include rss-icon.html %} RSS</a>
+  {% endif %}
+  <nav class="languages" aria-label="{{ include.meta.switcher | default: 'Language' }}">
+    {% if page.alternate %}
+      {% if include.code == 'zh' %}
+        <span aria-current="page">中文</span>
+        <a lang="en" hreflang="en" href="{{ page.alternate | relative_url }}">EN</a>
+      {% else %}
+        <a lang="zh" hreflang="zh" href="{{ page.alternate | relative_url }}">中文</a>
+        <span aria-current="page">EN</span>
+      {% endif %}
+    {% endif %}
+  </nav>
+</header>

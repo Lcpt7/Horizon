@@ -1,0 +1,38 @@
+{% assign code = page.lang | default: 'en' %}
+{% if page.layout == 'home' %}{% assign code = site.data.languages.first.code %}{% endif %}
+{% assign meta = site.data.languages | where: 'code', code | first %}
+<!doctype html>
+<html lang="{{ code | escape }}" dir="{{ meta.dir | default: 'ltr' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.layout == 'home' %}{{ site.title }} · {{ site.description | escape }}{% else %}{{ page.title | escape }} · {{ site.title }}{% endif %}</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    {% include head-custom.html %}
+    {% if page.layout == 'home' %}
+    <script src="{{ '/assets/js/archive.js' | relative_url }}" defer></script>
+    {% elsif page.collection == 'posts' %}
+    <link rel="stylesheet" href="{{ '/assets/css/morning.css' | relative_url }}">
+    <script src="{{ '/assets/js/morning.js' | relative_url }}" defer></script>
+    {% endif %}
+  </head>
+  <body>
+    <div class="sheet">
+      {% if page.layout == 'home' %}
+        {{ content }}
+      {% else %}
+        {% include masthead.html code=code meta=meta %}
+        {% if page.collection == 'posts' %}
+          {% include issue.html labels=meta.home %}
+        {% elsif page.guide_index %}
+          {% include guides.html labels=meta.home %}
+        {% else %}
+          <main class="manual">
+            <article class="prose">{{ content }}</article>
+            {% include doc-nav.html %}
+          </main>
+        {% endif %}
+      {% endif %}
+    </div>
+  </body>
+</html>

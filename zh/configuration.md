@@ -1,16 +1,14 @@
 ---
 layout: default
-title: 配置指南（中文）
+lang: zh
+alternate: /configuration
+title: 配置指南
 permalink: /zh/configuration/
 ---
 
-{% include doc-nav.html %}
-
 # 配置指南
 
-Horizon 的配置可以理解为三层：**密钥放在环境变量中，运行参数写在 JSON 配置中，AI 的分析与写作规则放在 Profile 中。** 这样可以更换模型或信息源，而不必改动程序代码。
-
-官方详细字段说明：[Configuration Guide（英文原文）]({{ '/configuration' | relative_url }})。
+更换模型、增减信息源或调整日刊的写作风格，都可以通过配置完成。**环境变量**保存密钥，**JSON 文件**记录运行参数，**处理方案（Profile）**定义 AI 分析内容和撰写摘要的规则。
 
 ## 1. 配置文件分别负责什么
 
@@ -95,5 +93,3 @@ Horizon 会从列表前部开始尝试；遇到代码支持回退的限流、服
 3. 先用少量信息源和较低条数运行，检查输出质量与 API 用量。
 4. 检查每个 Profile 的阈值，避免设置过高导致日报为空。
 5. 确认 Pages、邮件、Webhook 或其他投递渠道的凭证也已注入运行环境。
-
-完整参数、模型特殊选项和各发布渠道字段请查阅[英文配置参考]({{ '/configuration' | relative_url }})。
