@@ -4,6 +4,8 @@ title: 内容评分机制（中文）
 permalink: /zh/scoring/
 ---
 
+{% include doc-nav.html %}
+
 # 内容评分机制
 
 Horizon 不会简单地把所有来源按热度排序。它先判断一条内容属于哪种阅读场景，再按照对应 Profile 的标准分析，最后结合阈值、主题去重和日报配额决定是否入选。
