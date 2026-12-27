@@ -2,15 +2,15 @@
   "ai": {
     "models": [
       {
-        "provider": "gemini",
-        "model": "gemini-helium",
-        "api_key_env": "GOOGLE_API_KEY"
-      },
-      {
         "provider": "openai",
         "model": "openai/gpt-oss-120b",
         "base_url": "https://api.groq.com/openai/v1",
         "api_key_env": "GROQ_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-helium",
+        "api_key_env": "GOOGLE_API_KEY"
       }
     ],
     "temperature": 0.3,
