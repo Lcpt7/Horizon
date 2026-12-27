@@ -1,34 +1,54 @@
 {%- comment -%}
-  One language's section of the home page. Its labels come from the language's
-  entry in _data/languages.yml (home.*), its list is that language's posts.
-  A language without an entry still gets a heading and its posts.
+  A language-specific landing section with editorial links and archived digests.
 {%- endcomment -%}
 {%- assign meta = include.meta -%}
 {%- assign fallback_name = include.code | upcase -%}
 {%- assign name = meta.name | default: fallback_name -%}
 {%- assign dir = meta.dir | default: "ltr" -%}
-<div id="lang-{{ include.code }}" class="lang-section" lang="{{ include.code }}" dir="{{ dir }}" markdown="1"
+<div id="lang-{{ include.code }}" class="lang-section" lang="{{ include.code }}" dir="{{ dir }}"
      data-name="{{ name | escape }}" data-switcher="{{ meta.switcher | default: 'Language' | escape }}">
+  <div class="section-heading">
+    <div>
+      <div class="section-kicker">HORIZON / EDITION {{ include.code | upcase }}</div>
+      <h2>{{ name }} <span class="edition-label">Edition</span></h2>
+    </div>
+    {% if meta.feed %}<a class="rss-icon" href="{{ meta.feed | relative_url }}" aria-label="{{ meta.home.subscribe }}">{% include rss-icon.html %} RSS</a>{% endif %}
+  </div>
 
-{% if meta -%}
-{{ meta.home.intro }}
-
-## {{ meta.home.docs }}
-
-{% for link in meta.home.links -%}
-- [{{ link.title }}]({{ link.url | relative_url }}) — {{ link.note }}
-{% endfor %}
-
-## {{ meta.home.digest }}{% if meta.feed %} <a class="rss-icon" href="{{ meta.feed | relative_url }}" aria-label="{{ meta.home.subscribe }}">{% include rss-icon.html %}</a>{% endif %}
-{% else -%}
-## {{ name }}
-{% endif %}
-<ul>
-{%- for post in include.posts limit:20 %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a></li>
-{%- else %}
-  <li><em>{{ meta.home.empty | default: "—" }}</em></li>
-{%- endfor %}
-</ul>
-
+  {% if meta %}
+  <div class="home-lead">{{ meta.home.intro | markdownify }}</div>
+  <section class="home-docs">
+    <div class="home-section-title">
+      <h3>{{ meta.home.docs }}</h3>
+      {% if include.code == "zh" %}<a href="{{ '/zh/docs/' | relative_url }}">完整中文导览 ↗</a>{% endif %}
+    </div>
+    <div class="doc-grid">
+      {% for link in meta.home.links %}
+      <a class="doc-card" href="{{ link.url | relative_url }}">
+        <span class="doc-index">GUIDE / 0{{ forloop.index }}</span>
+        <strong>{{ link.title }}</strong>
+        <span>{{ link.note }}</span>
+        <span class="doc-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="digest-section">
+    <div class="home-section-title"><h3>{{ meta.home.digest }}</h3><span class="section-kicker">ARCHIVE / DAILY</span></div>
+    <ul class="digest-list">
+      {%- for post in include.posts limit:20 %}
+      <li><a href="{{ post.url | relative_url }}"><span>{{ post.date | date: "%Y-%m-%d" }}</span></a></li>
+      {%- else %}
+      <li><em>{{ meta.home.empty | default: "—" }}</em></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <div class="home-section-title"><h3>{{ name }}</h3></div>
+  <ul class="digest-list">
+    {%- for post in include.posts limit:20 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a></li>
+    {%- endfor %}
+  </ul>
+  {% endif %}
 </div>
