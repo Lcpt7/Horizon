@@ -472,6 +472,32 @@ def test_groq_daily_rpd_exhaustion_disables_model_for_rest_of_run():
     assert 0 in chained._disabled_indices
 
 
+
+def test_multiple_openai_compatible_models_fall_through_after_daily_quotas():
+    """Exhausted Groq-compatible model entries must not block later providers."""
+    quota_error = Exception(
+        "Rate limit reached for model on requests per day (RPD): "
+        "Limit 100, Used 100, Requested 1."
+    )
+    first = _DummyClient(exc=quota_error)
+    second = _DummyClient(exc=quota_error)
+    zhipu = _DummyClient(result="zhipu ok")
+    chained = ChainedAIClient(
+        [
+            _make_config(AIProvider.OPENAI, model="openai/gpt-oss-120b"),
+            _make_config(AIProvider.OPENAI, model="openai/gpt-oss-20b"),
+            _make_config(AIProvider.OPENAI, model="glm-4.7-flash"),
+        ],
+        clients=[first, second, zhipu],
+    )
+
+    assert asyncio.run(chained.complete("sys", "item")) == "zhipu ok"
+    assert len(first.calls) == 1
+    assert len(second.calls) == 1
+    assert len(zhipu.calls) == 1
+    assert set(chained._disabled_indices) == {0, 1}
+
+
 def test_temporary_provider_failure_is_not_permanently_disabled():
     """Transient errors may recover, so they are retried on the next item."""
     primary = _DummyClient(exc=Exception("503 service unavailable"))
