@@ -109,10 +109,15 @@
     box.insertAdjacentHTML('beforeend',
       '<svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M6 9l6 6 6-6"/></svg>');
-    document.body.insertBefore(box, document.body.firstChild);
+    if (!sections.length) document.body.insertBefore(box, document.body.firstChild);
 
     function apply(code) {
       var choice = find(code) || choices[0];
+      if (sections.length) {
+        var section = document.getElementById('lang-' + choice.code);
+        section.querySelector('.mast').appendChild(box);
+        document.documentElement.lang = choice.code;
+      }
       select.value = choice.code;
       select.setAttribute('lang', choice.code);
       select.setAttribute('aria-label', choice.switcher || 'Language');
@@ -125,6 +130,7 @@
       apply(choice.code);
       if (sections.length) {
         showSection(sections, choice.code);
+        select.focus({ preventScroll: true });
       } else if (choice.url && choice.url !== window.location.pathname) {
         window.location.href = choice.url;
       }

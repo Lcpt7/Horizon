@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 中文文档导览
-permalink: /zh/docs/
+permalink: /zh/
 ---
 
 # Horizon 中文文档导览

@@ -8,6 +8,15 @@
     intro: "这里记录经过筛选的技术动态：关注 AI、软件工程、开源与研究，不追求信息数量，只保留值得继续阅读的内容。"
     docs: 阅读指南
     digest: 每日简报
+    nav: 文档
+    full: 完整日报
+    read: 阅读头条
+    contents: 本期目录
+    filter: 按来源筛选
+    all: 全部
+    archive: 日报存档
+    original: 阅读原文
+    story: 在日报中查看
     subscribe: 订阅中文
     empty: 暂无已发布的日报
     links:
@@ -29,6 +38,15 @@
     intro: "An independent technology journal: selected AI, software engineering, open-source and research updates, edited into a searchable daily archive."
     docs: Field Guides
     digest: Daily Briefings
+    nav: Guides
+    full: Full issue
+    read: Read lead story
+    contents: In this issue
+    filter: Filter by source
+    all: All
+    archive: Daily archive
+    original: Original
+    story: In full issue
     subscribe: Subscribe English
     empty: No published briefings yet
     links:
@@ -50,6 +68,15 @@
     intro: "مرحباً بك في Horizon، رادار شخصي لأخبار التقنية والذكاء الاصطناعي والأبحاث."
     docs: أدلة الاستخدام (بالإنجليزية)
     digest: النشرة اليومية
+    nav: الأدلة
+    full: العدد الكامل
+    read: اقرأ الخبر الرئيسي
+    contents: أخبار العدد
+    filter: تصفية حسب المصدر
+    all: الكل
+    archive: الأرشيف
+    original: المصدر
+    story: في النشرة
     subscribe: اشترك بالعربية
     empty: لا توجد نشرات بعد
     links:

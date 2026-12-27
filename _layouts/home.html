@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.data.languages.first.code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.title | escape }} · {{ site.description | escape }}</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    {% include head-custom.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/morning.css' | relative_url }}">
+    <script src="{{ '/assets/js/morning.js' | relative_url }}" defer></script>
+  </head>
+  <body class="morning">
+    {{ content }}
+  </body>
+</html>
