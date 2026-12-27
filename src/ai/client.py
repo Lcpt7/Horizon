@@ -706,6 +706,8 @@ class ChainedAIClient(AIClient):
         message = str(exc).lower()
         markers = (
             "requests per day limit exceeded",
+            "requests per day (rpd)",
+            "requests per day",
             "generate_requests_per_day",
             "requestsperdayperprojectpermodel",
             "daily quota exceeded",
