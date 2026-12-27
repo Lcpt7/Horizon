@@ -429,3 +429,40 @@ def test_pipeline_preserves_batch_settings_with_provider_chain(tmp_path, monkeyp
     assert peak == {"analysis": 3, "enrichment": 2}
     assert delays == [1.25] * 4
     assert enriched.succeeded_count == 5
+
+
+def test_daily_quota_exhaustion_disables_provider_for_rest_of_run():
+    """A provider with an exhausted daily quota is skipped on later items."""
+    primary = _DummyClient(exc=Exception(
+        "Generate content requests per day limit exceeded on Free Tier "
+        "(GenerateRequestsPerDayPerProjectPerModel-FreeTier)"
+    ))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.GEMINI), _make_config(AIProvider.OPENAI)],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first item")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second item")) == "fallback ok"
+
+    assert len(primary.calls) == 1
+    assert len(backup.calls) == 2
+    assert 0 in chained._disabled_indices
+
+
+def test_temporary_provider_failure_is_not_permanently_disabled():
+    """Transient errors may recover, so they are retried on the next item."""
+    primary = _DummyClient(exc=Exception("503 service unavailable"))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.GEMINI), _make_config(AIProvider.OPENAI)],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first item")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second item")) == "fallback ok"
+
+    assert len(primary.calls) == 2
+    assert len(backup.calls) == 2
+    assert chained._disabled_indices == {}
