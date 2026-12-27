@@ -21,6 +21,12 @@
       },
       {
         "provider": "openai",
+        "model": "glm-4.7-flash",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4",
+        "api_key_env": "ZHIPU_API_KEY"
+      },
+      {
+        "provider": "openai",
         "model": "openrouter/free",
         "base_url": "https://openrouter.ai/api/v1",
         "api_key_env": "OPENROUTER_API_KEY"
