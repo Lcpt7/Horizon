@@ -20,6 +20,12 @@
         "api_key_env": "GROQ_API_KEY"
       },
       {
+        "provider": "openai",
+        "model": "openrouter/free",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY"
+      },
+      {
         "provider": "gemini",
         "model": "gemini-helium",
         "api_key_env": "GOOGLE_API_KEY"
