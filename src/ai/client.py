@@ -678,6 +678,19 @@ class ChainedAIClient(AIClient):
                 )
                 continue
             try:
+                # A missing secret is a configuration problem for this model,
+                # not a reason to abort the whole chain. Skip it once per run.
+                key_env = self.configs[i].api_key_env
+                if key_env and not os.getenv(key_env):
+                    exc = ValueError(f"Missing API key environment variable: {key_env}")
+                    self._disabled_indices[i] = str(exc)
+                    last_error = exc
+                    logger.warning(
+                        "Skipping model %s (%s): required environment variable %s is not set.",
+                        self.configs[i].model, self.configs[i].provider.value, key_env,
+                    )
+                    continue
+
                 client = self._get_client(i)
                 result = await client.complete(system, user, temperature, max_tokens)
                 if not result or not result.strip():
@@ -690,7 +703,13 @@ class ChainedAIClient(AIClient):
                         "Model %s (%s) exhausted its daily quota; disabling it for the rest of this run.",
                         self.configs[i].model, self.configs[i].provider.value,
                     )
-                if not self._should_fallback(exc):
+                elif self._is_missing_api_key(exc):
+                    self._disabled_indices[i] = str(exc)
+                    logger.warning(
+                        "Model %s (%s) has no configured API key; disabling it for the rest of this run.",
+                        self.configs[i].model, self.configs[i].provider.value,
+                    )
+                if not self._should_fallback(exc) and not self._is_missing_api_key(exc):
                     raise
                 last_error = exc
                 if i < len(self.configs) - 1:
@@ -700,6 +719,15 @@ class ChainedAIClient(AIClient):
                         self.configs[i + 1].model, self.configs[i + 1].provider.value,
                     )
         raise RuntimeError(f"All providers failed. Last error: {last_error}")
+
+    @staticmethod
+    def _is_missing_api_key(exc: Exception) -> bool:
+        """Return True for local missing-secret configuration errors."""
+        message = str(exc).lower()
+        return (
+            "missing api key environment variable" in message
+            or "missing api key:" in message
+        )
 
     @staticmethod
     def _is_daily_quota_exhausted(exc: Exception) -> bool:
