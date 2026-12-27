@@ -20,12 +20,12 @@
   <section class="home-docs">
     <div class="home-section-title">
       <h3>{{ meta.home.docs }}</h3>
-      {% if include.code == "zh" %}<a href="{{ '/zh/docs/' | relative_url }}">完整中文导览 ↗</a>{% endif %}
+      {% if include.code == "zh" %}<a href="{{ '/zh/docs/' | relative_url }}">文档总览 ↗</a>{% endif %}
     </div>
     <div class="doc-grid">
       {% for link in meta.home.links %}
       <a class="doc-card" href="{{ link.url | relative_url }}">
-        <span class="doc-index">GUIDE / 0{{ forloop.index }}</span>
+        <span class="doc-index">FIELD GUIDE / 0{{ forloop.index }}</span>
         <strong>{{ link.title }}</strong>
         <span>{{ link.note }}</span>
         <span class="doc-arrow" aria-hidden="true">↗</span>
