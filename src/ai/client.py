@@ -673,8 +673,8 @@ class ChainedAIClient(AIClient):
         for i in range(len(self.configs)):
             if i in self._disabled_indices:
                 logger.info(
-                    "Skipping provider %s for the rest of this run (daily quota exhausted).",
-                    self.configs[i].provider.value,
+                    "Skipping model %s (%s) for the rest of this run (daily quota exhausted).",
+                    self.configs[i].model, self.configs[i].provider.value,
                 )
                 continue
             try:
@@ -687,16 +687,17 @@ class ChainedAIClient(AIClient):
                 if self._is_daily_quota_exhausted(exc):
                     self._disabled_indices[i] = str(exc)
                     logger.warning(
-                        "Provider %s exhausted its daily quota; disabling it for the rest of this run.",
-                        self.configs[i].provider.value,
+                        "Model %s (%s) exhausted its daily quota; disabling it for the rest of this run.",
+                        self.configs[i].model, self.configs[i].provider.value,
                     )
                 if not self._should_fallback(exc):
                     raise
                 last_error = exc
                 if i < len(self.configs) - 1:
                     logger.warning(
-                        "Provider %s failed (%s), falling back to %s...",
-                        self.configs[i].provider.value, exc, self.configs[i + 1].provider.value,
+                        "Model %s (%s) failed (%s), falling back to model %s (%s)...",
+                        self.configs[i].model, self.configs[i].provider.value, exc,
+                        self.configs[i + 1].model, self.configs[i + 1].provider.value,
                     )
         raise RuntimeError(f"All providers failed. Last error: {last_error}")
 
