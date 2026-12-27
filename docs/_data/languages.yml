@@ -5,41 +5,41 @@
   switcher: 选择语言
   feed: feed-zh.xml
   home:
-    intro: "这是我的个人技术情报站：从分散的信息源中筛选 AI、软件工程、开源与研究动态，整理成可检索、可回看的每日简报。"
-    docs: 使用指南
+    intro: "这里记录经过筛选的技术动态：关注 AI、软件工程、开源与研究，不追求信息数量，只保留值得继续阅读的内容。"
+    docs: 阅读指南
     digest: 每日简报
     subscribe: 订阅中文
     empty: 暂无已发布的日报
     links:
       - title: 配置指南
-        url: zh/configuration
+        url: /zh/configuration/
         note: "模型与 API、环境变量、信息源、筛选和发布配置"
-      - title: 信息源指南
-        url: zh/scrapers
-        note: "了解 RSS、GitHub、Hacker News、Reddit 等来源如何工作"
+      - title: 信息源采集
+        url: /zh/scrapers/
+        note: "RSS、GitHub、Hacker News、Reddit 等来源的采集方式"
       - title: 内容评分机制
-        url: zh/scoring
-        note: "从自动分类、0–10 评分到去重和最终入选"
+        url: /zh/scoring/
+        note: "AI 分析、0–10 评分、主题去重与日报筛选流程"
 - code: en
   name: English
   dir: ltr
   switcher: Language
   feed: feed-en.xml
   home:
-    intro: "A personal technology radar: selected AI, software engineering, open-source and research updates, organized into a searchable daily archive."
-    docs: Field Guide
+    intro: "An independent technology journal: selected AI, software engineering, open-source and research updates, edited into a searchable daily archive."
+    docs: Field Guides
     digest: Daily Briefings
     subscribe: Subscribe English
     empty: No published briefings yet
     links:
       - title: Configuration Guide
-        url: configuration
+        url: /configuration/
         note: "Models, API credentials, sources, filtering and publishing"
       - title: Source Scrapers
-        url: scrapers
+        url: /scrapers/
         note: "How RSS, GitHub, Hacker News, Reddit and other sources are collected"
       - title: Scoring System
-        url: scoring
+        url: /scoring/
         note: "Routing, 0–10 analysis, deduplication and digest selection"
 - code: ar
   name: العربية
@@ -54,11 +54,11 @@
     empty: لا توجد نشرات بعد
     links:
       - title: دليل الإعداد
-        url: configuration
+        url: /configuration/
         note: "إعداد النماذج ومفاتيح API ومصادر المعلومات والنشر"
       - title: مصادر المحتوى
-        url: scrapers
+        url: /scrapers/
         note: "كيف يجمع Horizon المحتوى من المصادر المختلفة"
       - title: نظام التقييم
-        url: scoring
+        url: /scoring/
         note: "تحليل المحتوى وتقييمه واختياره للنشرة"
