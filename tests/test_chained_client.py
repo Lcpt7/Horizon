@@ -522,7 +522,7 @@ def test_missing_api_key_skips_model_and_falls_back(monkeypatch):
     monkeypatch.setenv("AVAILABLE_PROVIDER_KEY", "test-only-not-a-real-key")
 
     assert asyncio.run(chained.complete("sys", "item")) == "fallback ok"
-    assert len(attempted) == 1  # The missing key is detected before client creation.
+    assert len(attempted) == 2  # Missing-key model is skipped; backup is attempted.
     assert len(backup.calls) == 1
     assert 0 in chained._disabled_indices
 
