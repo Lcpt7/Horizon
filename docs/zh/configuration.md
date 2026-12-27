@@ -28,7 +28,7 @@ Horizon 的配置可以理解为三层：**密钥放在环境变量中，运行�
 {
   "ai": {
     "provider": "gemini",
-    "model": "gemini-2.5-flash",
+    "model": "gemini-2.0-flash",
     "api_key_env": "GOOGLE_API_KEY"
   }
 }
@@ -36,15 +36,12 @@ Horizon 的配置可以理解为三层：**密钥放在环境变量中，运行�
 
 然后在本地 `.env` 或 GitHub Actions Secrets 中设置 `GOOGLE_API_KEY` 的真实值。这里的 `api_key_env` 是变量名，不是 API Key 本身。
 
-常见变量名包括：
+常见变量名包括（不同供应商及项目封装可能采用不同命名，以下仅列仓库文档中明确使用的名称）：
 
 | 服务 | 环境变量名示例 |
 | --- | --- |
 | OpenAI | `OPENAI_API_KEY` |
 | Gemini | `GOOGLE_API_KEY` |
-| Groq | `GROQ_API_KEY` |
-| 智谱 / Zhipu | `ZHIPU_API_KEY` 或配置中实际使用的变量名 |
-| OpenRouter | `OPENROUTER_API_KEY` |
 | DeepSeek | `DEEPSEEK_API_KEY` |
 
 变量名必须与配置中的 `api_key_env` 完全一致；最终以你当前仓库的工作流和配置为准。
