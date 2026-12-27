@@ -648,6 +648,10 @@ class ChainedAIClient(AIClient):
         self.configs = configs
         self._client_factory = client_factory or _create_single_client
         self._client_cache: Dict[int, AIClient] = {}
+        # Providers with a confirmed daily quota exhaustion stay disabled for
+        # the rest of this process/run. This prevents every content item from
+        # retrying a provider whose daily allowance cannot recover mid-run.
+        self._disabled_indices: Dict[int, str] = {}
         # Allow tests to inject pre-built clients directly
         if clients is not None:
             for idx, client in enumerate(clients):
@@ -667,6 +671,12 @@ class ChainedAIClient(AIClient):
     ) -> str:
         last_error: Optional[Exception] = None
         for i in range(len(self.configs)):
+            if i in self._disabled_indices:
+                logger.info(
+                    "Skipping provider %s for the rest of this run (daily quota exhausted).",
+                    self.configs[i].provider.value,
+                )
+                continue
             try:
                 client = self._get_client(i)
                 result = await client.complete(system, user, temperature, max_tokens)
@@ -674,6 +684,12 @@ class ChainedAIClient(AIClient):
                     raise ValueError("Empty response from provider")
                 return result
             except Exception as exc:
+                if self._is_daily_quota_exhausted(exc):
+                    self._disabled_indices[i] = str(exc)
+                    logger.warning(
+                        "Provider %s exhausted its daily quota; disabling it for the rest of this run.",
+                        self.configs[i].provider.value,
+                    )
                 if not self._should_fallback(exc):
                     raise
                 last_error = exc
@@ -683,6 +699,19 @@ class ChainedAIClient(AIClient):
                         self.configs[i].provider.value, exc, self.configs[i + 1].provider.value,
                     )
         raise RuntimeError(f"All providers failed. Last error: {last_error}")
+
+    @staticmethod
+    def _is_daily_quota_exhausted(exc: Exception) -> bool:
+        """Return True only for explicit daily-quota exhaustion responses."""
+        message = str(exc).lower()
+        markers = (
+            "requests per day limit exceeded",
+            "generate_requests_per_day",
+            "requestsperdayperprojectpermodel",
+            "daily quota exceeded",
+            "daily request limit",
+        )
+        return any(marker in message for marker in markers)
 
     @staticmethod
     def _should_fallback(exc: Exception) -> bool:
