@@ -5,14 +5,18 @@ title: Horizon
 
 <div class="home-intro">
   <div>
-    <div class="eyebrow">A PERSONAL SIGNAL DESK · SINCE 2026</div>
-    <h2>把噪声留在远处，<br>把值得读的留下。</h2>
-    <p>一个持续运行的个人技术情报站。追踪 AI、软件工程、开源与研究动态，把分散的信息整理成可回看的每日简报。</p>
+    <div class="eyebrow">AN INDEPENDENT TECHNOLOGY JOURNAL · 2026—</div>
+    <h2>把重要的技术变化，<br>整理成值得阅读的记录。</h2>
+    <p>Horizon 是一个个人维护的 AI 技术情报站。它持续追踪人工智能、软件工程、开源项目与前沿研究，从大量信息中筛选值得关注的内容，并将每日简报整理成可检索的长期档案。</p>
   </div>
   <aside class="home-intro-aside">
-    <strong>COLLECT → FILTER → UNDERSTAND</strong>
-    由 Lcpt7 独立维护。每日更新，长期归档。<br>
-    <span>Not everything. Just what matters.</span>
+    <strong>01 / COLLECT</strong>
+    从公开信息源持续采集。<br>
+    <strong>02 / EDIT</strong>
+    通过 AI 分析、筛选与去重。<br>
+    <strong>03 / ARCHIVE</strong>
+    以中文为主，逐日保存与回看。
+    <span>Independent notes on a changing world.</span>
   </aside>
 </div>
 
