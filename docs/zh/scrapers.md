@@ -8,7 +8,7 @@ permalink: /zh/scrapers/
 
 Scraper（采集器）负责从外部站点或 API 获取候选内容，并统一转换为 Horizon 内部的内容对象。它只负责“找到内容”，后续的 Profile 路由、AI 分析、评分、去重和摘要生成由处理流水线完成。
 
-官方实现细节：[Source Scrapers（英文原文）](../scrapers.md)。
+官方实现细节：[Source Scrapers（英文原文）]({{ '/scrapers' | relative_url }})。
 
 ## 常见信息源
 
@@ -67,4 +67,4 @@ Horizon 会区分成功、成功但为空、部分失败和整体失败。某个
 - 用 Hacker News、Reddit 等社区源发现线索，不把热度直接等同于质量。
 - 定期移除失效、重复或长期低价值的来源。
 
-采集器的完整字段、请求策略、返回对象和扩展方式请查阅[英文技术文档](../scrapers.md)。
+采集器的完整字段、请求策略、返回对象和扩展方式请查阅[英文技术文档]({{ '/scrapers' | relative_url }})。
