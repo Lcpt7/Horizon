@@ -20,17 +20,17 @@ permalink: /zh/docs/
 
 | 中文说明 | 对应英文文档 | 主要内容 |
 | --- | --- | --- |
-| [Profile（内容处理方案）](../profiles/) | [Processing Profiles](../profiles.md) | 定义内容适用范围、评分标准和最终输出结构。 |
-| [全文提取器](../extractors/) | [Content Extractors](../extractors.md) | 从文章链接提取正文，补足 RSS 摘要。 |
-| [版本升级](../upgrading/) | [Upgrading Horizon](../upgrading.md) | 旧版配置迁移、检查和回滚。 |
-| [Agent Skill](../agent-skill/) | [Agent Skill](../agent-skill.md) | 让支持 Skill 的 AI 助手协助安装、配置和维护 Horizon。 |
-| [ChatGPT 授权接入](../chatgpt/) | [Sign in with ChatGPT](../chatgpt.md) | 使用符合条件的 ChatGPT 订阅授权流程。 |
+| [Profile（内容处理方案）]({{ '/profiles' | relative_url }}) | [Processing Profiles]({{ '/profiles' | relative_url }}) | 定义内容适用范围、评分标准和最终输出结构。 |
+| [全文提取器]({{ '/extractors' | relative_url }}) | [Content Extractors]({{ '/extractors' | relative_url }}) | 从文章链接提取正文，补足 RSS 摘要。 |
+| [版本升级]({{ '/upgrading' | relative_url }}) | [Upgrading Horizon]({{ '/upgrading' | relative_url }}) | 旧版配置迁移、检查和回滚。 |
+| [Agent Skill]({{ '/agent-skill' | relative_url }}) | [Agent Skill]({{ '/agent-skill' | relative_url }}) | 让支持 Skill 的 AI 助手协助安装、配置和维护 Horizon。 |
+| [ChatGPT 授权接入]({{ '/chatgpt' | relative_url }}) | [Sign in with ChatGPT]({{ '/chatgpt' | relative_url }}) | 使用符合条件的 ChatGPT 订阅授权流程。 |
 
-> 说明：表格中的部分页面目前仍以英文原文为准；上表提供中文定位和用途说明。后续可逐篇补充完整中文版本。
+> 说明：上表为这些英文技术文档提供中文定位和用途说明；链接会打开对应的官方详细文档。后续可逐篇补充完整中文版本。
 
 ## 页面与日报
 
-- [返回 Horizon 首页](../)
-- [查看中文 RSS](../feed-zh.xml)
-- [查看英文 RSS](../feed-en.xml)
+- [返回 Horizon 首页]({{ '/' | relative_url }})
+- [查看中文 RSS]({{ '/feed-zh.xml' | relative_url }})
+- [查看英文 RSS]({{ '/feed-en.xml' | relative_url }})
 - [查看 GitHub 仓库](https://github.com/Lcpt7/Horizon)
