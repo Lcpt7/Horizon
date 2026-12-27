@@ -678,19 +678,6 @@ class ChainedAIClient(AIClient):
                 )
                 continue
             try:
-                # A missing secret is a configuration problem for this model,
-                # not a reason to abort the whole chain. Skip it once per run.
-                key_env = self.configs[i].api_key_env
-                if key_env and not os.getenv(key_env):
-                    exc = ValueError(f"Missing API key environment variable: {key_env}")
-                    self._disabled_indices[i] = str(exc)
-                    last_error = exc
-                    logger.warning(
-                        "Skipping model %s (%s): required environment variable %s is not set.",
-                        self.configs[i].model, self.configs[i].provider.value, key_env,
-                    )
-                    continue
-
                 client = self._get_client(i)
                 result = await client.complete(system, user, temperature, max_tokens)
                 if not result or not result.strip():
