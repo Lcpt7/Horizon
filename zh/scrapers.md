@@ -4,8 +4,6 @@ title: 信息源采集指南（中文）
 permalink: /zh/scrapers/
 ---
 
-{% include doc-nav.html %}
-
 # 信息源采集指南
 
 Scraper（采集器）负责从外部站点或 API 获取候选内容，并统一转换为 Horizon 内部的内容对象。它只负责“找到内容”，后续的 Profile 路由、AI 分析、评分、去重和摘要生成由处理流水线完成。

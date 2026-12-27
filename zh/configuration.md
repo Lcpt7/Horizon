@@ -4,8 +4,6 @@ title: 配置指南（中文）
 permalink: /zh/configuration/
 ---
 
-{% include doc-nav.html %}
-
 # 配置指南
 
 Horizon 的配置可以理解为三层：**密钥放在环境变量中，运行参数写在 JSON 配置中，AI 的分析与写作规则放在 Profile 中。** 这样可以更换模型或信息源，而不必改动程序代码。
