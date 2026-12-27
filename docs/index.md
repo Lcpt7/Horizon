@@ -5,25 +5,18 @@ title: Horizon
 
 <div class="home-intro">
   <div>
-    <div class="eyebrow">AN INDEPENDENT TECHNOLOGY JOURNAL · 2026—</div>
-    <h2>把重要的技术变化，<br>整理成值得阅读的记录。</h2>
-    <p>Horizon 是一个个人维护的 AI 技术情报站。它持续追踪人工智能、软件工程、开源项目与前沿研究，从大量信息中筛选值得关注的内容，并将每日简报整理成可检索的长期档案。</p>
+    <div class="eyebrow">SELECTED SIGNALS / 2026—</div>
+    <h2>技术世界，值得关注的变化。</h2>
+    <p>AI · 开源 · 软件工程 · 网络安全 · 前沿研究</p>
   </div>
   <aside class="home-intro-aside">
-    <strong>01 / COLLECT</strong>
-    从公开信息源持续采集。<br>
-    <strong>02 / EDIT</strong>
-    通过 AI 分析、筛选与去重。<br>
-    <strong>03 / ARCHIVE</strong>
-    以中文为主，逐日保存与回看。
-    <span>Independent notes on a changing world.</span>
+    <strong>AI / AGENTS</strong>
+    <strong>OPEN SOURCE</strong>
+    <strong>SECURITY</strong>
+    <strong>RESEARCH</strong>
   </aside>
 </div>
 
-{% comment %}
-  One section per language that has published posts, in the order of
-  _data/languages.yml. Adding a language there adds its section text.
-{% endcomment %}
 {% assign groups = site.posts | group_by: "lang" %}
 {% assign posted = site.posts | map: "lang" | compact | uniq %}
 {% assign known = site.data.languages | map: "code" %}
