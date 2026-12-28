@@ -159,6 +159,19 @@ def _status_error(error_type, status, message):
     return error_type(message, response=httpx.Response(status, request=request), body=None)
 
 
+def test_unexpected_tool_call_tries_backup_without_disabling_primary():
+    configs = [_make_config(AIProvider.OPENAI), _make_config(AIProvider.OPENAI)]
+    primary = _DummyClient(exc=_status_error(
+        OpenAIStatusError, 400, "Tool choice is none, but model called a tool"
+    ))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(configs, clients=[primary, backup])
+
+    assert asyncio.run(chained.complete("sys", "usr")) == "fallback ok"
+    assert primary.calls == backup.calls == [("sys", "usr", None, None)]
+    assert chained._disabled_indices == {}
+
+
 @pytest.mark.parametrize(
     "error",
     [

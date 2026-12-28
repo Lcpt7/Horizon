@@ -744,6 +744,10 @@ class ChainedAIClient(AIClient):
         # OpenAI, Anthropic and LiteLLM errors have status_code; google-genai has code.
         status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
         if isinstance(status, int) and 100 <= status <= 599:
+            # Groq rejects a model-generated tool call even for a valid JSON-only
+            # request. Try the next model without relaxing the tool policy.
+            if status == 400 and "tool choice is none, but model called a tool" in str(exc).lower():
+                return True
             return status in {401, 402, 403, 429} or status >= 500
         # No HTTP status, so go by the error text.
         msg = str(exc).lower()
