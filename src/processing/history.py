@@ -3,7 +3,7 @@
 import asyncio
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 import html
 import logging
 import math
@@ -14,6 +14,7 @@ import unicodedata
 from urllib.parse import urldefrag
 
 from ..ai.localization import LABELS
+from ..common.edition import edition_date
 from ..common.links import encode_digest_url
 from .deduplication import deduplication_url_key
 
@@ -171,7 +172,7 @@ class HistorySearchTool:
             if self._entries is None:
                 self._entries = await asyncio.to_thread(_read_entries, self.summaries_dir)
 
-        today = datetime.now(timezone.utc).date()
+        today = edition_date()
         before = min(before, today) if before else today
         since = before - timedelta(days=days)
         entries = [entry for entry in self._entries if since <= entry.digest_date < before]

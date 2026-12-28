@@ -3,7 +3,6 @@
 import asyncio
 import os
 from dataclasses import dataclass
-from datetime import timezone
 import logging
 from pathlib import Path
 from time import monotonic
@@ -11,6 +10,7 @@ from typing import Any
 
 from ddgs import DDGS
 
+from ..common.edition import edition_date
 from ..common.links import http_link
 from ..models import ContentItem
 from .history import HistorySearchTool
@@ -113,7 +113,7 @@ class ToolRegistry:
         if isinstance(implementation, HistorySearchTool) and current_item is not None:
             results = await implementation.execute(
                 arguments,
-                before=current_item.published_at.astimezone(timezone.utc).date(),
+                before=edition_date(current_item.published_at),
                 exclude_url=str(current_item.url),
             )
         else:

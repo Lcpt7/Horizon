@@ -10,6 +10,7 @@ from rich.console import Console
 
 from .cli.icons import get_icons
 from .cli.summary import RunSummary
+from .common.edition import edition_date
 from .models import Config, ContentItem
 from .storage.manager import StorageManager
 from .services.publisher import DigestPublisher
@@ -120,7 +121,7 @@ class HorizonOrchestrator:
             published = await self.publisher.publish(
                 selected.items,
                 total_fetched=report.total_fetched,
-                date=datetime.now(timezone.utc).date().isoformat(),
+                date=edition_date().isoformat(),
             )
             summary.publication(published)
         except Exception as exc:

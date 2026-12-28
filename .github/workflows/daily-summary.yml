@@ -49,14 +49,29 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY || secrets.GLM_API_KEY }}
           LWN_KEY: ${{ secrets.LWN_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
         run: uv run horizon --hours 24
 
-      - name: Set current date as environment variable
-        run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
+      - name: Verify today's editions before publishing
+        run: |
+          uv run python - <<'PY' >> "$GITHUB_ENV"
+          import json
+          from pathlib import Path
+          from src.common.edition import edition_date
+
+          date = edition_date()
+          languages = json.loads(Path("data/config.github.json").read_text())["ai"]["languages"]
+          if not languages:
+              raise SystemExit("No edition languages configured")
+          for lang in languages:
+              post = Path(f"docs/_posts/{date}-summary-{lang}.md")
+              if not post.is_file() or not post.read_text().strip():
+                  raise SystemExit(f"Missing or empty edition: {post}")
+          print(f"DATE={date}")
+          PY
 
       - name: Prepare monthly language indexes
         run: bash scripts/pages-language-index.sh --include-published
