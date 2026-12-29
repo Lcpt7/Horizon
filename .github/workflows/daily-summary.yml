@@ -7,16 +7,70 @@ on:
     paths:
       - 'data/config.github.json'
   schedule:
-    # Daily at 23:00 UTC (07:00 Beijing time)
-    - cron: '0 23 * * *'
+    # Beijing time: 07:07, with catch-up checks at 08:37 and 10:37.
+    - cron: '7 23 * * *'
+    - cron: '37 0,2 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: Regenerate even if today's editions are already published
+        type: boolean
+        default: false
 
 concurrency:
   group: horizon-daily-summary
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  check-editions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      generate: ${{ steps.check.outputs.generate }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the published editions for Beijing today
+        id: check
+        env:
+          FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
+        run: |
+          if [[ "$FORCE" == true ]]; then
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          branch=$(git ls-remote --heads origin refs/heads/gh-pages)
+          if [[ -n "$branch" ]]; then
+            git fetch --depth=1 origin refs/heads/gh-pages
+            git ls-tree -rl FETCH_HEAD -- _posts > "$RUNNER_TEMP/posts.txt"
+          else
+            : > "$RUNNER_TEMP/posts.txt"
+          fi
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+          languages = json.loads(Path("data/config.github.json").read_text())["ai"]["languages"]
+          if not languages:
+              raise SystemExit("No edition languages configured")
+          published = set()
+          for line in (Path(os.environ["RUNNER_TEMP"]) / "posts.txt").read_text().splitlines():
+              info, path = line.split("\t", 1)
+              if int(info.split()[-1]) > 0:
+                  published.add(path)
+          missing = [lang for lang in languages if f"_posts/{today}-summary-{lang}.md" not in published]
+          print(f"{today}: missing editions {missing}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("generate=" + str(bool(missing)).lower(), file=output)
+          PY
+
   daily-summary:
+    needs: check-editions
+    if: needs.check-editions.outputs.generate == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
